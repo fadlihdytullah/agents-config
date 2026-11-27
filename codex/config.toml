@@ -1,0 +1,18 @@
+personality = "pragmatic"
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
+service_tier = "default"
+
+[mcp_servers.pencil]
+command = "/Applications/Pen.app/Contents/Resources/app.asar.unpacked/out/mcp-server-darwin-arm64"
+args = [ "--app", "desktop", "--agent", "codexCLI" ]
+
+[features]
+hooks = true
+
+[marketplaces.ponytail]
+source_type = "git"
+source = "https://github.com/DietrichGebert/ponytail.git"
+
+[plugins."ponytail@ponytail"]
+enabled = true
