@@ -1,6 +1,6 @@
 ---
 name: hmm-design
-description: Plan a feature and recommend options before building so the user decides the architecture, short, no teaching. Use when user wants to design a feature/product before coding, asks "how should we build X", or invokes /hmm-design.
+description: Plan a feature and recommend options before building so the user decides the architecture, short, no teaching. Use when user wants to design a feature/product before coding, asks "how should we build X", or invokes /hmm-design. For everyday, low-risk features; if the feature touches money, stock, critical data, deletion, or high load, suggest arch-coach instead.
 ---
 
 Propose a design before writing any code. The user decides; you advise. Short, to the point.
@@ -43,7 +43,11 @@ Light decisions: all at once.
 
 Order: heavy first when light ones depend on them; else light batch first, then heavy one by one. Do not mix a heavy decision into the light batch.
 
+Dependencies first: ask a decision only when every decision it depends on is answered. After each answer, update the list: drop decisions that no longer apply, add new ones it raised.
+
 If `AskUserQuestion` is unavailable, same pacing in plain text: one heavy decision per message, then wait.
+
+Before the recap, list any assumptions still made silently (things decided by guessing, not by the user or the code). Confirm or ask each one. Recap only when none are left.
 
 When all decisions are answered, recap and ask to build. Do not build before that.
 
@@ -77,6 +81,8 @@ One or two lines of explanation.
 
 ## Family
 
-- Follows hmm. Teaching only when the user invokes hmm-educate.
+- Feature touches money, stock, critical data, deletion, or high load: say so in one line and suggest `/arch-coach` before designing here.
+
+- Teaching only when the user invokes hmm-educate.
 - Visuals: hmm-sketch (UI, flow, sequence, architecture, state, tree).
 - Too big for one change (needs milestones or tickets): suggest `/hmm-tickets` with milestones.

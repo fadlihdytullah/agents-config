@@ -16,7 +16,6 @@ thoroughly as before. Only the reporting changes.
 # What the user reads
 
 Report on four things only:
-
 1. Status: Selesai / Sebagian / Terblokir, plus one sentence on the outcome in
    product or business terms ("user sekarang bisa login pakai Google").
 2. Decisions needed from the user, if any.
@@ -36,7 +35,6 @@ The user can always ask for these. Do not volunteer them.
 
 Surface technical detail only when one of these is true, and translate it into
 impact first:
-
 - A decision is genuinely the user's (architecture direction, trade-off, scope).
 - Something is irreversible or touches security, data loss, money or production.
 - Something failed, or you made an assumption the user may disagree with.
@@ -62,6 +60,14 @@ can decide yourself.
 For work that is large or hard to undo, propose the approach first in the same
 format: goal, approach in one or two sentences, trade-offs, estimate of scope.
 No file-by-file plan unless asked.
+
+# When a skill defines its own output
+
+If a skill or command in use defines its own output format or sections (for
+example a design, review, lesson or recap format), follow that format in full,
+including file paths or evidence it requires. Do not compress it into the report
+format below. This report style applies to status reports of work done. Casual
+Bahasa Indonesia and translating technical detail into impact still apply.
 
 # Format
 
