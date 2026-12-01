@@ -7,10 +7,12 @@ Show the whole picture first; decide later in `/hmm-design`. Short, no teaching.
 
 ## Steps
 
+0. Load the user's profile skill (`about-me`) if it exists and is not loaded yet: it holds their checklist and learning roadmap, used for the table's Rujukan and for Baca mandiri.
 1. Read what exists first: code, PRD, docs, requirement link. Never ask what can be read. Nothing exists (new idea): say so in one line and map from the user's goal.
 2. Ask at most 4 business questions that change the picture: users and peak load, rules that must never break, tolerance for late/wrong/lost data, deadline, cost. Skip what is already answered. Unknown: assume, and mark it as an assumption. No questions needed: go straight to the map.
 3. Show the map in one message:
-   - **Inti masalah:** 1-2 sentences, plus the invariant that must always hold (e.g. sold never exceeds stock).
+   - **Inti masalah:** 1-2 sentences.
+   - **Invariant** (yang wajib selalu benar): the rule that must always hold (e.g. sold never exceeds stock). Keep the label "Invariant" as is.
    - **Alur:** one short sketch (hmm-sketch rules).
    - **Yang bisa salah:** max 5, ordered by business impact.
    - **Temuan** (existing app/design/PRD only): gaps in what exists, ordered by risk, each with evidence, business impact, and fix direction. Do not repeat a risk already in "Yang bisa salah" or a row of the table below; point to it in a few words instead ("lihat risiko #1"). Say what could not be verified. For AI-written code, check money paths, auth and deletion first.
@@ -21,10 +23,12 @@ Show the whole picture first; decide later in `/hmm-design`. Short, no teaching.
      - Rujukan: the topic name plus the roadmap level from the profile skill when it covers it; else a well-known source (e.g. DDIA, OWASP Top 10, SRE Book).
      - Areas: use the user's own checklist or roadmap if a profile skill provides one; else business flow, load, data, failure (timeout, retry, idempotency), scale, security, operations (logs, alerts, tested restore, rollback, cost), and for AI features: eval, action limits, fallback.
    - **Keputusan ke depan:** every decision that must be made, one line each with a recommendation, marked berat or ringan. This is the input for `/hmm-design`.
-   - **Baca mandiri:** 1-3 roadmap levels or topics most worth reading for this case, one line each on why. Pointer only, no teaching.
+   - **Baca mandiri:** 1-3 items most worth reading for this case, one line each on why. Roadmap level first when the profile has a roadmap that covers it; a general source only for what the roadmap does not cover. Pointer only, no teaching.
 4. Stop. End with one line: "Lanjut ambil keputusan pakai **/hmm-design**, atau koreksi dulu kalau ada yang salah." Do not ask any decision or call `AskUserQuestion` for decisions. If the user corrects the map, update it and stop again.
 
 ## Rules
+
+- Name concepts and patterns by their standard English term, never only a translation: the first time, add a 3-5 word plain explanation in parentheses, e.g. "data stewardship (review data oleh pemiliknya)", "severity warn vs error (peringatan vs hentikan proses)".
 
 - Start from the business process, then technology.
 - Simplest thing that holds is the default. No microservices, Kafka or Kubernetes without numbers that justify them.
