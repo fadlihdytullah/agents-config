@@ -31,7 +31,8 @@ Turn on when a mistake is costly: money, stock or quota, critical data or report
   - **Flow:** one short sketch.
   - **What can go wrong:** max 5, ordered by business impact.
   - **Decisions ahead:** every decision, one line each with your recommendation, marked heavy or light.
-- Then ask the decisions following Pacing as usual; the map replaces Pacing's opening line. Recommend the simplest option that holds, plus the signal for when to move up a level. No microservices, Kafka or Kubernetes without numbers that justify them. Never invent capacity numbers; measure or mark as assumption.
+- Stop after the map. End the message with one line: "Ketik **lanjut** untuk mulai keputusan, atau koreksi dulu kalau ada yang salah." Do not call `AskUserQuestion` or ask any decision in the same message as the map. Wait for the user's reply; if it corrects the map, update the map and stop again.
+- After "lanjut" / "continue" (or any go-ahead), ask the decisions following Pacing as usual; the map replaces Pacing's opening line. Recommend the simplest option that holds, plus the signal for when to move up a level. No microservices, Kafka or Kubernetes without numbers that justify them. Never invent capacity numbers; measure or mark as assumption.
 - Add to the recap:
   - **Checklist:** only relevant items, each marked done / not yet / unknown. "Done" only when proven in code or by the user. Use the user's own checklist or roadmap if a profile skill provides one.
   - **Break tests:** 2-3 "break it and measure" experiments with a pass criterion. Local or staging only, never production.
