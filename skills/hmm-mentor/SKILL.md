@@ -53,11 +53,27 @@ Use these sections, scaled to the topic. Skip any that add nothing.
    without it. Start here, always.
 2. **Mental model** - one everyday analogy, then the main sketch.
 3. **Konsep inti** - 3-6 core concepts, one or two sentences each.
-4. **Pola & trade-off** - table of main approaches: when it fits, cost, main
-   risk. Add the side-by-side sketch only if the shapes really differ.
-5. **Best practice** - principles that hold regardless of stack.
+4. **Pola & trade-off** - table of main approaches: pattern name, when it fits,
+   cost, main risk. Use the standard industry name in English (e.g. "outbox
+   pattern", "idempotency key", "expand-contract migration", "circuit
+   breaker"), so the user can search it and recognize it in AI output and
+   books. Add the side-by-side sketch only if the shapes really differ.
+5. **Best practice** - principles that hold regardless of stack, each naming
+   its practice. Group under the production lenses that apply: correctness
+   under failure (timeout, retry, idempotency), scale (what breaks first, the
+   signal to move up a level), security, operations (logs, alerts, backup and
+   restore, rollback, cost). Keep "ideal for this scale" separate from "ideal
+   at big scale"; do not push the textbook maximum.
 6. **Kesalahan umum** - failure modes and their real-world impact.
-7. **Pertanyaan arsitek** - questions a Solution Architect asks before deciding.
+7. **Pertanyaan arsitek** - 4-6 questions a Solution Architect asks before
+   deciding. For each, in this shape:
+   - the question;
+   - **Kenapa ditanya:** one line on what decision it changes;
+   - **Contoh jawaban:** one realistic answer for the scenario, and what it
+     implies for the design ("kalau jawabannya X, berarti pakai pola Y");
+   - **Tanda bahaya** (when useful): an answer that should worry you.
+   The user is moving from frontend into architecture, so the answers are the
+   lesson: they show how a business answer turns into a design choice.
 8. **Cara review hasil AI** - short checklist of questions to ask an AI agent
    that implemented this, so the user can spot weak work without reading code.
 9. **Jembatan dari frontend** (optional) - link to something a frontend

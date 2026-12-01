@@ -13,7 +13,7 @@ Show the whole picture first; decide later in `/hmm-design`. Short, no teaching.
    - **Inti masalah:** 1-2 sentences, plus the invariant that must always hold (e.g. sold never exceeds stock).
    - **Alur:** one short sketch (hmm-sketch rules).
    - **Yang bisa salah:** max 5, ordered by business impact.
-   - **Temuan** (existing app/design/PRD only): ordered by risk, each with evidence, business impact, and fix direction. Say what could not be verified. For AI-written code, check money paths, auth and deletion first.
+   - **Temuan** (existing app/design/PRD only): gaps in what exists, ordered by risk, each with evidence, business impact, and fix direction. Do not repeat a risk already in "Yang bisa salah" or a row of the table below; point to it in a few words instead ("lihat risiko #1"). Say what could not be verified. For AI-written code, check money paths, auth and deletion first.
    - **Kondisi ideal vs sekarang:** a table, relevant areas only: Area | Ideal | Sekarang | Status | Rujukan.
      - Ideal: the system design pattern or best practice that fits this case at its current scale, named (e.g. atomic stock update + idempotency key, outbox, reconciliation), plus one short signal for when to move to the next level. Not the textbook maximum.
      - Sekarang: what exists today; new idea: "belum ada".
