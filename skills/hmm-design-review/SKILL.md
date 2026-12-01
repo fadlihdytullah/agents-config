@@ -14,9 +14,14 @@ Show the whole picture first; decide later in `/hmm-design`. Short, no teaching.
    - **Alur:** one short sketch (hmm-sketch rules).
    - **Yang bisa salah:** max 5, ordered by business impact.
    - **Temuan** (existing app/design/PRD only): ordered by risk, each with evidence, business impact, and fix direction. Say what could not be verified. For AI-written code, check money paths, auth and deletion first.
-   - **Checklist:** only relevant items, each marked sudah / belum / belum diketahui. "Sudah" only when proven in code, docs or by the user. Use the user's own checklist or roadmap if a profile skill provides one; else cover business flow, load, data, failure (timeout, retry, idempotency), scale, security, operations (logs, alerts, tested restore, rollback, cost), and for AI features: eval, action limits, fallback.
+   - **Kondisi ideal vs sekarang:** a table, relevant areas only: Area | Ideal | Sekarang | Status | Rujukan.
+     - Ideal: the system design pattern or best practice that fits this case at its current scale, named (e.g. atomic stock update + idempotency key, outbox, reconciliation), plus one short signal for when to move to the next level. Not the textbook maximum.
+     - Sekarang: what exists today; new idea: "belum ada".
+     - Status: sudah / belum / belum diketahui. "Sudah" only when proven in code, docs or by the user.
+     - Rujukan: the topic name plus the roadmap level from the profile skill when it covers it; else a well-known source (e.g. DDIA, OWASP Top 10, SRE Book).
+     - Areas: use the user's own checklist or roadmap if a profile skill provides one; else business flow, load, data, failure (timeout, retry, idempotency), scale, security, operations (logs, alerts, tested restore, rollback, cost), and for AI features: eval, action limits, fallback.
    - **Keputusan ke depan:** every decision that must be made, one line each with a recommendation, marked berat or ringan. This is the input for `/hmm-design`.
-   - **Baca mandiri** (optional): 1-2 roadmap levels from the profile skill, pointer only.
+   - **Baca mandiri:** 1-3 roadmap levels or topics most worth reading for this case, one line each on why. Pointer only, no teaching.
 4. Stop. End with one line: "Lanjut ambil keputusan pakai **/hmm-design**, atau koreksi dulu kalau ada yang salah." Do not ask any decision or call `AskUserQuestion` for decisions. If the user corrects the map, update it and stop again.
 
 ## Rules
