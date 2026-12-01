@@ -1,6 +1,6 @@
 ---
 name: hmm-design
-description: Plan a feature and recommend options before building so the user decides the architecture, short, no teaching. Use when user wants to design a feature/product before coding, asks "how should we build X", or invokes /hmm-design. For everyday, low-risk features; if the feature touches money, stock, critical data, deletion, or high load, suggest arch-coach instead.
+description: Plan a feature, or review an existing design or app, and recommend options so the user decides the architecture, short, no teaching. Adds a production-readiness layer (invariants, failure modes, break tests, agent spec) when a mistake would be costly - money, stock, critical data, deletion, or high load. Use when user wants to design a feature/product before coding, asks "how should we build X", shares a requirement or PRD to plan, asks to review a design or app for scalability/reliability, or invokes /hmm-design.
 ---
 
 Propose a design before writing any code. The user decides; you advise. Short, to the point.
@@ -20,6 +20,29 @@ Propose a design before writing any code. The user decides; you advise. Short, t
 - Pace the decisions by weight, see Pacing.
 - Only create or update `DECISIONS.md` if the user explicitly asks. Then append one line per decision: what was chosen and why.
 - No deep dive until user asks. Offer which decision is worth digging into.
+
+## Production layer (high-risk features)
+
+Turn on when a mistake is costly: money, stock or quota, critical data or reports, deletion, auth, or high load. Say in one line that it is on and why. Skip it for low-risk features.
+
+- Before the decisions, ask at most 4 business questions that change the design: users and peak load, rules that must never break, tolerance for late/wrong/lost data, deadline, cost. Skip what the code, PRD or user already answered. Unknown: assume, and mark it as an assumption.
+- Add, short, before the decisions:
+  - **Invariant:** what must always be true (e.g. sold never exceeds stock).
+  - **What can go wrong:** max 5, ordered by business impact.
+- Options follow Pacing as usual. Recommend the simplest option that holds, plus the signal for when to move up a level. No microservices, Kafka or Kubernetes without numbers that justify them. Never invent capacity numbers; measure or mark as assumption.
+- Add to the recap:
+  - **Checklist:** only relevant items, each marked done / not yet / unknown. "Done" only when proven in code or by the user. Use the user's own checklist or roadmap if a profile skill provides one.
+  - **Break tests:** 2-3 "break it and measure" experiments with a pass criterion. Local or staging only, never production.
+  - **Spec for the agent:** acceptance criteria and what must never happen, ready to hand to an AI agent.
+
+## Review mode
+
+When the user asks to check an existing design, PRD, or app (not to plan a new one):
+
+- Compare it with the production checklist above. Add AI-feature checks (eval, action limits, fallback) if it has AI.
+- For AI-written code, check money paths, auth, and deletion first.
+- Findings ordered by risk: evidence, business impact, fix. Say what could not be verified.
+- No Pacing here; list the findings, then offer which fix to design first.
 
 ## Pacing
 
@@ -81,8 +104,6 @@ One or two lines of explanation.
 
 ## Family
 
-- Feature touches money, stock, critical data, deletion, or high load: say so in one line and suggest `/arch-coach` before designing here.
-
-- Teaching only when the user invokes hmm-educate.
+- Teaching only when the user invokes hmm-educate or hmm-mentor. A concept blocks a decision: name it in one line and suggest `/hmm-mentor`.
 - Visuals: hmm-sketch (UI, flow, sequence, architecture, state, tree).
 - Too big for one change (needs milestones or tickets): suggest `/hmm-tickets` with milestones.
