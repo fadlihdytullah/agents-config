@@ -1,6 +1,6 @@
 ---
 name: hmm-design-review
-description: Map a feature or system before any decision - review an existing app, design, PRD or requirement, or frame something new - and show the whole picture (invariants, flow, what can go wrong, checklist, findings, decisions ahead) without asking the user to decide yet. Use when user shares a requirement or PRD to understand, asks to review or check a design/app for risk, scalability or reliability, asks "what should I consider for X", or invokes /hmm-design-review. Decisions come after, in hmm-design.
+description: Map a feature or system before any decision - review an existing app, design, PRD or requirement, or frame something new - and show the whole picture (invariants, flow, what can go wrong, findings, ideal vs current with named patterns, decisions ahead) without asking the user to decide yet. Use when user shares a requirement or PRD to understand, asks to review or check a design/app for risk, scalability or reliability, asks "what should I consider for X", or invokes /hmm-design-review. Decisions come after, in hmm-design.
 ---
 
 Show the whole picture first; decide later in `/hmm-design`. Short, no teaching. Reply in the user's language.
@@ -35,5 +35,6 @@ Show the whole picture first; decide later in `/hmm-design`. Short, no teaching.
 - Never invent capacity numbers; measure or mark as assumption.
 - Break or load experiments: local or staging only, never production.
 - First answer stays short; go deeper on a point only when asked.
+- Brand-new or still-vague idea that needs a long back-and-forth to shape: suggest `/hmm-discuss` in one line.
 - A concept blocks understanding: name it in one line and suggest `/hmm-mentor`.
 - Save the map to a file only if the user asks.

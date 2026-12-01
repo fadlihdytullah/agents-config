@@ -16,6 +16,7 @@ Propose a design before writing any code. The user decides; you advise. Short, t
   - Skip it when a sentence or table says it just as well. One small sketch per point, not a gallery.
   - Picture first, then the decision text under it.
 - Do not teach. No fundamentals or lessons; name a concept in one line at most.
+- Name concepts and patterns by their standard English term, never only a translation; the first time, add a 3-5 word plain explanation in parentheses.
 - Stop and wait for the user to decide. Do not build until they confirm.
 - Pace the decisions by weight, see Pacing.
 - Only create or update `DECISIONS.md` if the user explicitly asks. Then append one line per decision: what was chosen and why.
@@ -23,14 +24,14 @@ Propose a design before writing any code. The user decides; you advise. Short, t
 
 ## Starting point
 
-- A map from `/hmm-design-review` exists in this conversation: reuse it. Skip the business questions and its findings; start Pacing from its "Keputusan ke depan" list, updating it if the user corrected anything.
+- A map from `/hmm-design-review` or a `/hmm-discuss` wrap-up exists in this conversation: reuse it. Skip the business questions and its findings; start Pacing from its "Keputusan ke depan" list, updating it if the user corrected anything.
 - No map: design directly as above. If the user seems to want the whole picture first, suggest `/hmm-design-review` in one line, then continue unless they switch.
 
 ## Production layer (high-risk features)
 
 Turn on when a mistake is costly: money, stock or quota, critical data or reports, deletion, auth, or high load. Say in one line that it is on and why. Skip it for low-risk features.
 
-- No map from hmm-design-review: ask at most 4 business questions that change the design (peak load, rules that must never break, tolerance for late/wrong/lost data, deadline, cost), skipping what is already answered; state the invariant in one line before the first decision.
+- No map from hmm-design-review or hmm-discuss: ask at most 4 business questions that change the design (peak load, rules that must never break, tolerance for late/wrong/lost data, deadline, cost), skipping what is already answered; state the invariant in one line before the first decision.
 - Recommend the simplest option that holds, plus the signal for when to move up a level. No microservices, Kafka or Kubernetes without numbers that justify them. Never invent capacity numbers; measure or mark as assumption.
 - Add to the recap:
   - **Break tests:** 2-3 "break it and measure" experiments with a pass criterion. Local or staging only, never production.
