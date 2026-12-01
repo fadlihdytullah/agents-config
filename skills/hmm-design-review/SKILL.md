@@ -22,7 +22,7 @@ Show the whole picture first; decide later in `/hmm-design`. Short, no teaching.
      - Status: sudah / belum / belum diketahui. "Sudah" only when proven in code, docs or by the user.
      - Rujukan: the topic name plus the roadmap level from the profile skill when it covers it; else a well-known source (e.g. DDIA, OWASP Top 10, SRE Book).
      - Areas: use the user's own checklist or roadmap if a profile skill provides one; else business flow, load, data, failure (timeout, retry, idempotency), scale, security, operations (logs, alerts, tested restore, rollback, cost), and for AI features: eval, action limits, fallback.
-   - **Keputusan ke depan:** every decision that must be made, one line each with a recommendation, marked berat or ringan. This is the input for `/hmm-design`.
+   - **Keputusan ke depan:** a table: # | Keputusan | Bobot | Rekomendasi | Alasan singkat. Bobot is berat or ringan; berat rows first. Every cell at most ~8 words; "—" when no reason is needed. An important alternative or caveat goes as one line under the table ("#3: alternatif ..."), never squeezed into a cell. This is the input for `/hmm-design`.
    - **Baca mandiri:** 1-3 items most worth reading for this case, one line each on why. Roadmap level first when the profile has a roadmap that covers it; a general source only for what the roadmap does not cover. Pointer only, no teaching.
 4. Stop. End with one line: "Lanjut ambil keputusan pakai **/hmm-design**, atau koreksi dulu kalau ada yang salah." Do not ask any decision or call `AskUserQuestion` for decisions. If the user corrects the map, update it and stop again.
 
