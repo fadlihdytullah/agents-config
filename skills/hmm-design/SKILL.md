@@ -29,7 +29,7 @@ Propose a design before writing any code. The user decides; you advise. Short, t
 
 ## Production layer (high-risk features)
 
-Turn on when a mistake is costly: money, stock or quota, critical data or reports, deletion, auth, or high load. Say in one line that it is on and why. Skip it for low-risk features.
+Turn on when a mistake is costly: money, stock or quota, critical data or reports, deletion, auth, or high load. Say in one line that it is on and why. Skip it for low-risk features. Use `../hmm-design-review/references/production-practices.md` for pattern names, the checklist and break-test ideas.
 
 - No map from hmm-design-review or hmm-discuss: ask at most 4 business questions that change the design (peak load, rules that must never break, tolerance for late/wrong/lost data, deadline, cost), skipping what is already answered; state the invariant in one line before the first decision.
 - Recommend the simplest option that holds, plus the signal for when to move up a level. No microservices, Kafka or Kubernetes without numbers that justify them. Never invent capacity numbers; measure or mark as assumption.

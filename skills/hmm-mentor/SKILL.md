@@ -12,7 +12,7 @@ Reply in casual Bahasa Indonesia.
 
 # Hard rules
 
-- Load the user's profile skill (`about-me`) first if it exists and is not loaded yet: it holds their background and learning roadmap.
+- Load the user's profile skill (`about-me`) first if it exists and is not loaded yet: it holds their background and what they already know. Read `../hmm-design-review/references/production-practices.md` for pattern names and sources.
 - Name concepts and patterns by their standard English term, never only a translation: the first time, add a 3-5 word plain explanation in parentheses.
 
 - No code, pseudocode, config, CLI commands or library APIs. Ever.
@@ -52,8 +52,11 @@ Which sketch goes where:
 
 Use these sections, scaled to the topic. Skip any that add nothing.
 
-1. **Masalahnya apa** - the problem this exists to solve, and what goes wrong
-   without it. Start here, always.
+0. **Ringkasan** - 3 lines at the very top: what it is, when you need it, the
+   one thing to remember. For re-reading the note later.
+1. **Masalahnya apa** - the problem this exists to solve, what goes wrong
+   without it, and who loses (users, finance, ops) when it goes wrong. Start
+   here, always.
 2. **Mental model** - one everyday analogy, then the main sketch.
 3. **Konsep inti** - 3-6 core concepts, one or two sentences each.
 4. **Pola & trade-off** - table of main approaches: pattern name, when it fits,
@@ -79,15 +82,26 @@ Use these sections, scaled to the topic. Skip any that add nothing.
    lesson: they show how a business answer turns into a design choice.
 8. **Cara review hasil AI** - short checklist of questions to ask an AI agent
    that implemented this, so the user can spot weak work without reading code.
-9. **Jembatan dari frontend** (optional) - link to something a frontend
-   developer already knows, only when the link is genuine.
+9. **Jembatan dari frontend** (optional) - link to something from frontend
+   work, where the user's experience is deepest, only when the link is genuine.
+   Backend, Laravel or data warehouse examples are fine as scenarios, but do
+   not assume the user knows them deeply; explain their terms too.
+10. **Sumber** - 2-4 sources for this topic from the reference file.
+
+# Output as a note
+
+The user copies each lesson into their own notes, so write it to stand alone:
+- Start with a `#` title naming the topic.
+- No references to the chat ("seperti tadi", "di percakapan ini").
+- The user's project appears only as a generic scenario ("aplikasi reporting
+  dengan data dari ERP"), never internal system or company names.
+- Depth is welcome; keep every section, skip only those that add nothing.
 
 # Depth
 
 - Default: overview that fits in a few minutes of reading.
 - "dalam", "deep dive", or a named sub-topic: go deeper on that part only, same
   rules, and zoom the sketch into that part.
-- If the profile has a learning roadmap that covers the topic, add one line naming the roadmap level to read next; a general source only for what it does not cover.
 - End with one line offering the next sub-topic, or a 3-question check of
   understanding if the user wants it.
 
