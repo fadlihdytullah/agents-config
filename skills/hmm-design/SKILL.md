@@ -1,6 +1,6 @@
 ---
 name: hmm-design
-description: Plan a feature, or review an existing design or app, and recommend options so the user decides the architecture, short, no teaching. Adds a production-readiness layer (invariants, failure modes, break tests, agent spec) when a mistake would be costly - money, stock, critical data, deletion, or high load. Use when user wants to design a feature/product before coding, asks "how should we build X", shares a requirement or PRD to plan, asks to review a design or app for scalability/reliability, or invokes /hmm-design.
+description: Make the technical decisions for a feature, one by one, before building so the user decides the architecture, short, no teaching. Continues from a hmm-design-review map when one exists, or starts directly for a new or existing use case. Adds break tests and an agent spec when a mistake would be costly (money, stock, critical data, deletion, high load). Use when user wants to design or decide how to build a feature before coding, asks "how should we build X", says to continue decisions after a review, or invokes /hmm-design.
 ---
 
 Propose a design before writing any code. The user decides; you advise. Short, to the point.
@@ -21,31 +21,20 @@ Propose a design before writing any code. The user decides; you advise. Short, t
 - Only create or update `DECISIONS.md` if the user explicitly asks. Then append one line per decision: what was chosen and why.
 - No deep dive until user asks. Offer which decision is worth digging into.
 
+## Starting point
+
+- A map from `/hmm-design-review` exists in this conversation: reuse it. Skip the business questions and its findings; start Pacing from its "Keputusan ke depan" list, updating it if the user corrected anything.
+- No map: design directly as above. If the user seems to want the whole picture first, suggest `/hmm-design-review` in one line, then continue unless they switch.
+
 ## Production layer (high-risk features)
 
 Turn on when a mistake is costly: money, stock or quota, critical data or reports, deletion, auth, or high load. Say in one line that it is on and why. Skip it for low-risk features.
 
-- Before the decisions, ask at most 4 business questions that change the design: users and peak load, rules that must never break, tolerance for late/wrong/lost data, deadline, cost. Skip what the code, PRD or user already answered. Unknown: assume, and mark it as an assumption.
-- After the business questions, show the whole map in one message before asking any decision:
-  - **Invariant:** what must always be true (e.g. sold never exceeds stock).
-  - **Flow:** one short sketch.
-  - **What can go wrong:** max 5, ordered by business impact.
-  - **Decisions ahead:** every decision, one line each with your recommendation, marked heavy or light.
-- Stop after the map. End the message with one line: "Ketik **lanjut** untuk mulai keputusan, atau koreksi dulu kalau ada yang salah." Do not call `AskUserQuestion` or ask any decision in the same message as the map. Wait for the user's reply; if it corrects the map, update the map and stop again.
-- After "lanjut" / "continue" (or any go-ahead), ask the decisions following Pacing as usual; the map replaces Pacing's opening line. Recommend the simplest option that holds, plus the signal for when to move up a level. No microservices, Kafka or Kubernetes without numbers that justify them. Never invent capacity numbers; measure or mark as assumption.
+- No map from hmm-design-review: ask at most 4 business questions that change the design (peak load, rules that must never break, tolerance for late/wrong/lost data, deadline, cost), skipping what is already answered; state the invariant in one line before the first decision.
+- Recommend the simplest option that holds, plus the signal for when to move up a level. No microservices, Kafka or Kubernetes without numbers that justify them. Never invent capacity numbers; measure or mark as assumption.
 - Add to the recap:
-  - **Checklist:** only relevant items, each marked done / not yet / unknown. "Done" only when proven in code or by the user. Use the user's own checklist or roadmap if a profile skill provides one.
   - **Break tests:** 2-3 "break it and measure" experiments with a pass criterion. Local or staging only, never production.
   - **Spec for the agent:** acceptance criteria and what must never happen, ready to hand to an AI agent.
-
-## Review mode
-
-When the user asks to check an existing design, PRD, or app (not to plan a new one):
-
-- Compare it with the production checklist above. Add AI-feature checks (eval, action limits, fallback) if it has AI.
-- For AI-written code, check money paths, auth, and deletion first.
-- Findings ordered by risk: evidence, business impact, fix. Say what could not be verified.
-- No Pacing here; list the findings, then offer which fix to design first.
 
 ## Pacing
 
@@ -108,5 +97,6 @@ One or two lines of explanation.
 ## Family
 
 - Teaching only when the user invokes hmm-educate or hmm-mentor. A concept blocks a decision: name it in one line and suggest `/hmm-mentor`.
+- Whole picture or review of what exists, before deciding: `/hmm-design-review`.
 - Visuals: hmm-sketch (UI, flow, sequence, architecture, state, tree).
 - Too big for one change (needs milestones or tickets): suggest `/hmm-tickets` with milestones.
