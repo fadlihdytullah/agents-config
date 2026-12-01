@@ -69,6 +69,6 @@ One or two lines.
 
 ## Family
 
-- Follows hmm: tight sentences, no filler.
+- Tight sentences, no filler.
 - Before hmm-design: discuss explores and shapes the idea; hmm-design then asks the user to pick options one by one.
 - Typical flow: hmm-discuss → hmm-design → hmm-tickets, or hmm-discuss → doc.
