@@ -42,7 +42,7 @@ Every document of a feature lives under that feature's parent. Only two document
 
 ### Platform mapping
 
-- **Confluence:** space → parent pages → child pages as above. Prefix child page titles with the feature name, because titles must be unique within a space. The feature overview content goes on the parent page itself. Add labels: feature slug (e.g. `flash-sale`) and document type (`technical-design`, `api-spec`, `data-model`, `adr`).
+- **Confluence or a similar wiki** (any app with spaces and parent/child pages): space → parent pages → child pages as above. Prefix child page titles with the feature name, so titles stay unique and searchable. The feature overview content goes on the parent page itself. Add labels or tags if the app supports them: feature slug (e.g. `flash-sale`) and document type (`technical-design`, `api-spec`, `data-model`, `adr`).
 - **Notion / Google Docs:** same hierarchy with pages or folders.
 - **Markdown repository:** `docs/<feature-slug>/` with `README.md` (overview), `technical-design.md`, `api-spec.md`, `data-model.md`, `decisions/adr-<nnn>-<slug>.md`; `docs/README.md` and `docs/architecture.md` at the top.
 - **No platform access:** write Markdown drafts in the same hierarchy and mark them clearly as unpublished drafts. Never claim publication without confirmation from the platform.
