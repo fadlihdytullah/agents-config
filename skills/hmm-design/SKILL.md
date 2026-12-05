@@ -115,4 +115,4 @@ Lanjut bangun?
 - Teaching only when the user invokes hmm-mentor. A concept blocks a decision: name it in one line and suggest `/hmm-mentor`.
 - Whole picture or review of what exists, before deciding: `/hmm-design-review`.
 - Visuals: hmm-sketch (UI, flow, sequence, architecture, state, tree).
-- Too big for one change (needs milestones or tickets): suggest `/hmm-tickets` with milestones.
+- Too big for one change (needs milestones or tickets): suggest splitting it into Yappo tickets (`/tickets`, an Epic with stories) or hand it to Aerith.

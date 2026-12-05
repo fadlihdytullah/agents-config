@@ -88,4 +88,4 @@ Only what was actually said or explicitly marked as assumption. End after a hori
 - Discuss: long two-way talk for new or vague ideas. hmm-design-review: one-shot map of a requirement or existing system. Both end in the same map.
 - hmm-design: decides the open items one by one, from either map or directly.
 - Learning a concept: hmm-mentor.
-- Typical flow: hmm-discuss → hmm-design → hmm-tickets.
+- Typical flow: hmm-discuss → hmm-design → engineering-knowledge-docs → tickets (Yappo).
