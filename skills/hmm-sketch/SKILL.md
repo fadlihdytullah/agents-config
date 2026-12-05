@@ -37,6 +37,6 @@ Draw it in text. Picture first, words after.
 
 ## Family
 
-- Follows hmm: tight sentences, no filler.
-- Planning options: hmm-design can call this to show each option. Explaining code: hmm-architecture can call this for the flow.
+- Tight sentences, no filler.
+- Used inside hmm-discuss, hmm-design-review, hmm-design and hmm-mentor; also on its own whenever the user asks for a sketch.
 - Need a real image or file instead: diagram-design or hmm-gen-image.

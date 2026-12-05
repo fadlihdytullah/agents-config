@@ -13,9 +13,15 @@ Load the user's profile skill (`about-me`) first if it exists and is not loaded 
 - Give your own opinion and say why. Push back when something looks weak, risky, or contradicts an earlier point. Do not just agree.
 - Ask the question that unblocks the most. If you can default something sensible, say the default and move on.
 - Read the relevant code or docs when the topic touches an existing project. Never guess. Search the web only when the talk hinges on current facts.
-- Do not build, write files, or run `AskUserQuestion` click flows. This is a chat, not a decision form.
+- Do not build, write files, or run clickable question-tool flows (`AskUserQuestion`, `AskQuestion` or equivalent). This is a chat, not a decision form.
 - Do not teach lessons. Name a concept in one line at most; offer `/hmm-mentor` if they want more.
-- A small sketch (hmm-sketch) is fine when a picture beats words. One at a time.
+- Visual first: the user is a visual learner. Draw with the hmm-sketch rules (load hmm-sketch if available) at these moments, one sketch per turn, then 1-2 lines under it:
+  - the business flow becomes clear enough to draw (flow, with the exception paths);
+  - something has a lifecycle (order, payment, job): state machine;
+  - two options are on the table: both side by side;
+  - who talks to whom across systems: sequence.
+  Skip a sketch when one sentence says it just as well.
+- End each turn with your single unblocking question on its own final line in bold so it stands out immediately.
 
 ## Architect lens
 
@@ -55,24 +61,27 @@ Track silently as the talk goes, do not repeat them every turn:
 - Rejected: options dropped and the reason.
 - Context: constraints, goals, facts and assumptions.
 
-Show them only when asked ("recap", "sampai mana"), or when the talk drifts and a short recap helps. Recap in 3-6 lines.
+Show them only when asked ("recap", "sampai mana"), or when the talk drifts and a short recap helps. Format in 3-6 lines:
+- `> **Sampai di sini.** <1 sentence on where we are.>`
+- `**Sepakat:** ...` · `**Terbuka:** ...` · `**Ditolak:** ...` (omit any empty part).
 
 ## Wrap up
 
-When the user says to wrap up, summarize, or move on to design, output one map in the same shape as hmm-design-review, so `/hmm-design` can continue from it:
+When the user says to wrap up, summarize, or move on to design, output one map in the same structured Markdown shape as `hmm-design-review` (opening blockquote, then `###` headings — never one flat bullet list), so `/hmm-design` can continue from it:
 
-- **Inti masalah:** 1-2 sentences.
-- **Invariant** (yang wajib selalu benar): the rules agreed on.
-- **Alur:** one short sketch.
-- **Yang bisa salah:** max 5, ordered by business impact.
-- **Kondisi ideal:** table: Area | Ideal | Rujukan. Ideal names the pattern or practice for the agreed scale, plus the signal to move up. Rujukan: pattern name plus source from the reference file. For an existing system, add Sekarang and Status columns as in hmm-design-review.
-- **Sudah disepakati:** decision and why, one line each.
-- **Ditolak:** option and why not, one line each.
-- **Keputusan ke depan:** table: # | Keputusan | Bobot | Rekomendasi | Alasan singkat. Berat rows first, cells at most ~8 words.
-- **Asumsi & pertanyaan terbuka:** anything inferred, marked with `?`.
-- **Baca mandiri:** 1-3 patterns or topics plus source, one line each on why.
+- **Opening blockquote** (no heading above it):
+  - `> **Inti masalah.** <1-2 sentences.>`
+  - `> **Invariant:** <the rules agreed on.>`
+- `### Alur`: one short sketch (hmm-sketch rules), including the main exception paths. Add a state machine sketch when the core entity has a lifecycle.
+- `### Yang bisa salah`: numbered list (max 5), ordered by business impact, each with a bold title (`1. **Title:** impact.`).
+- `### Kondisi ideal`: table `Area | Ideal | Rujukan`. Ideal names the pattern or practice for the agreed scale, plus the signal to move up. Rujukan: pattern name plus source from the reference file. For an existing system, add `Sekarang` and `Status` (`✅ Sudah` / `⚠️ Sebagian` / `❌ Belum` / `❓ Belum dicek`) columns as in `hmm-design-review`.
+- `### Sudah disepakati`: short bullets (`**Topic:** decision and why`), one line each.
+- `### Ditolak`: short bullets (`**Option:** why not`), one line each. Omit if none.
+- `### Keputusan ke depan`: table `# | Keputusan | Bobot | Rekomendasi | Alasan singkat`. Berat rows first, cells at most ~8 words.
+- `### Asumsi & pertanyaan terbuka`: short bullets for anything inferred, marked with `?`. Omit if none.
+- `### Baca mandiri`: 1-3 patterns or topics plus source, one line each on why.
 
-Only what was actually said or explicitly marked as assumption. Then one line: "Lanjut ambil keputusan pakai **/hmm-design**, atau koreksi dulu kalau ada yang salah." Create a file only if the user asks.
+Only what was actually said or explicitly marked as assumption. End after a horizontal rule (`---`) with one line: "Lanjut ambil keputusan pakai **/hmm-design**, atau koreksi dulu kalau ada yang salah." Create a file only if the user asks.
 
 ## Family
 

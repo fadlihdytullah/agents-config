@@ -3,11 +3,14 @@ name: hmm-design
 description: Make the technical decisions for a feature, one by one, before building so the user decides the architecture, short, no teaching. Continues from a hmm-design-review map when one exists, or starts directly for a new or existing use case. Adds break tests and an agent spec when a mistake would be costly (money, stock, critical data, deletion, high load). Use when user wants to design or decide how to build a feature before coding, asks "how should we build X", says to continue decisions after a review, or invokes /hmm-design.
 ---
 
-Propose a design before writing any code. The user decides; you advise. Short, to the point.
+Propose a design before writing any code. The user decides; you advise. Short, to the point. Reply in the user's language.
 
+- Load the user's profile skill (`about-me`) first if it exists and is not loaded yet.
 - Read the relevant code first. Never guess. No code yet (greenfield): say so in one line and design from the user's stated goal and stack.
-- Give the design in a few lines: main parts, how data flows, where it fits in existing code.
-- List the key decisions. For each: 2-3 options max, the trade-off, and your recommendation.
+- Open the design with a short structure:
+  - Opening blockquote: `> **Overview.** <1-2 lines: who uses it / invariant (if no review map yet), main parts, how data flows, where it fits in existing code.>`
+  - `### Pacing` (or one crisp line): how many decisions, how many heavy (one by one), how many light (together).
+- List the key decisions. For each: 2-3 options max, the trade-off, your recommendation, and when that choice stops fitting (the signal to move up or switch).
 - Draw with hmm-sketch (text art) when a picture beats words. Use it for:
   - UI / screen / layout options: wireframe per option.
   - Flow, request path, or state machine: boxes and arrows.
@@ -46,22 +49,22 @@ Sort every decision first: heavy or light. Then present accordingly.
 
 Heavy decisions: one at a time.
 
-1. Open with one line: how many decisions, how many heavy (one by one), how many light (together).
-2. Show the first heavy decision only: sketch (if any), options with trade-off, your recommendation.
-3. Ask with `AskUserQuestion` so the user can click. Recommended option first, labeled `(Recommended)`. 2-4 options. Put the sketch of each option in its `preview` field when it helps compare.
+1. Open with the overview blockquote and one line on pacing: how many decisions, how many heavy (one by one), how many light (together).
+2. Show the first heavy decision only: sketch (if any), an options table (`Option | Pros | Cons`), and `**Recommendation:** <pick> — <when it stops fitting / signal to move up>.`.
+3. Ask with the host's clickable question tool so the user can click: `AskUserQuestion` (Claude Code), `AskQuestion` (Antigravity, Cursor), or whatever equivalent the host exposes. Check your tool list; do not skip it just because the name differs. Recommended option first, labeled `(Recommended)`. 2-4 options. Put the sketch of each option in its `preview` field when the tool has one; else put it in the option description or show it above the question.
 4. Wait for the answer. Then the next heavy decision. Repeat until done. Later decisions may adapt to earlier answers.
 5. If the user answers "Other" or asks to dive in, handle that before moving on.
 
 Light decisions: all at once.
 
-- List every light decision together in one block: option, trade-off, recommendation, one or two lines each.
-- If `AskUserQuestion` is available, ask them in one call (max 4 questions per call; split across calls if more). Else the user replies in text.
+- Present every light decision together in one table (`Decision | Options & trade-offs | Recommendation`), one short phrase per cell.
+- If a clickable question tool is available, ask them in one call (max 4 questions per call; split across calls if more). Else the user replies in text.
 
 Order: heavy first when light ones depend on them; else light batch first, then heavy one by one. Do not mix a heavy decision into the light batch.
 
 Dependencies first: ask a decision only when every decision it depends on is answered. After each answer, update the list: drop decisions that no longer apply, add new ones it raised.
 
-If `AskUserQuestion` is unavailable, same pacing in plain text: one heavy decision per message, then wait.
+If no clickable question tool exists in the host, same pacing in plain text: one heavy decision per message, then wait.
 
 Before the recap, list any assumptions still made silently (things decided by guessing, not by the user or the code). Confirm or ask each one. Recap only when none are left.
 
@@ -69,19 +72,31 @@ When all decisions are answered, recap and ask to build. Do not build before tha
 
 Recap format:
 
-1. A two-column table: area | decision. One short phrase per cell, not a full sentence.
-2. If there are things the user must know (risks, trade-offs taken, gaps), add them under the table as plain paragraphs: `#1. Title`, the explanation on the next line, a blank line between items. No headings, bold, or markdown list, and no intro line.
+1. **Opening blockquote:** `> **Ready to build.** <1-2 lines summarizing the goal, scope, and phases if any.>`
+2. **`### Assumptions`** (only if needed): short bullets for assumptions being carried into the build.
+3. **`### Decisions`:** a two-column table `Area | Decision`. One short phrase per cell, not a full sentence.
+4. **`### Proof of done`:** 2-3 crisp `- [ ]` checks so the user can verify the AI's work from evidence (behavior, tests, or failure modes) without reading all the code.
+5. **`### Risks & notes`** (only when there are risks, trade-offs, or gaps): numbered list with bold titles (`1. **Title.** One or two lines of explanation.`).
+6. **Production layer** (when active): `### Break tests` and `### Spec for the agent` as short bullets.
+7. End with one short build confirmation question.
 
-```
+```markdown
+> **Ready to build.** <Summary of what we're building and scope/phases.>
+
+### Decisions
 | Area | Decision |
 | ---- | -------- |
 | ...  | ...      |
 
-#1. Title of the point
-One or two lines of explanation.
+### Proof of done
+- [ ] ...
+- [ ] ...
 
-#2. Another point
-One or two lines of explanation.
+### Risks & notes
+1. **Title of the point.** One or two lines of explanation.
+2. **Another point.** One or two lines of explanation.
+
+Lanjut bangun?
 ```
 
 ## Flags
@@ -97,7 +112,7 @@ One or two lines of explanation.
 
 ## Family
 
-- Teaching only when the user invokes hmm-educate or hmm-mentor. A concept blocks a decision: name it in one line and suggest `/hmm-mentor`.
+- Teaching only when the user invokes hmm-mentor. A concept blocks a decision: name it in one line and suggest `/hmm-mentor`.
 - Whole picture or review of what exists, before deciding: `/hmm-design-review`.
 - Visuals: hmm-sketch (UI, flow, sequence, architecture, state, tree).
 - Too big for one change (needs milestones or tickets): suggest `/hmm-tickets` with milestones.
